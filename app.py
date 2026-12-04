@@ -28,7 +28,10 @@ Dependents = st.selectbox("Dependents", ["0", "1", "2", "3+"])
 Education = st.selectbox("Education", ["Graduate", "Not Graduate"])
 Self_Employed = st.selectbox("Self Employed", ["Yes", "No"])
 ApplicantIncome = st.number_input("Applicant Income", value=5000)
-CoapplicantIncome = st.number_input("Coapplicant Income", value=0.0)
+if Married == "Yes":
+    CoapplicantIncome = st.number_input("Coapplicant Income", value=3500.0)
+else:
+    CoapplicantIncome = 0.0 
 LoanAmount = st.number_input("Loan Amount (in thousands)", value=150)
 Loan_Amount_Term = st.number_input("Loan Term (in days)", value=360)
 Credit_History = st.selectbox("Credit History", [1.0, 0.0])
@@ -41,7 +44,7 @@ elif LoanAmount <= 50:
     st.warning(" Loan Amount should not be less than 50,000")
 elif ApplicantIncome <= 5000:
     st.warning(" Income should not be less than 5000")
-elif CoapplicantIncome <=3000:
+elif Married == "Yes" and CoapplicantIncome <=3000:
     st.warning("CoapplicantIncome should not be less than 3000")
 else:
     # Prepare user input for prediction
