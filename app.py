@@ -29,7 +29,7 @@ Education = st.selectbox("Education", ["Graduate", "Not Graduate"])
 Self_Employed = st.selectbox("Self Employed", ["Yes", "No"])
 ApplicantIncome = st.number_input("Applicant Income", value=5000)
 if Married == "Yes":
-    CoapplicantIncome = st.number_input("Coapplicant Income", value=3500.0)
+    CoapplicantIncome = st.number_input("Coapplicant Income", value=3000.0)
 else:
     CoapplicantIncome = 0.0 
 LoanAmount = st.number_input("Loan Amount (in thousands)", value=150)
